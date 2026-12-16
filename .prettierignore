@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+packages/sdk/dist/
+package-lock.json
+.claude/
+**/*.md
+LICENSE

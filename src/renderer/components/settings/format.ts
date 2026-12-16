@@ -1,0 +1,7 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+/** A file size in the units a person reads it in. */
+export function sizeText(bytes: number): string {
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+  if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`
+  return `${bytes} bytes`
+}

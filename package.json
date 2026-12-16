@@ -1,0 +1,65 @@
+{
+  "name": "jaspers-terminal",
+  "version": "0.14.20",
+  "private": true,
+  "description": "An open-source financial research terminal and open-inference harness for local, open-weight, and cloud language models.",
+  "author": "Jaspers",
+  "license": "BUSL-1.1",
+  "main": "./out/main/index.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pull-terms.mjs && node scripts/build-host-runtime.mjs",
+    "dev": "electron-vite dev",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pull-terms.mjs && node scripts/build-host-runtime.mjs",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "dist": "npm run build && electron-builder",
+    "sdk:build": "npm run build --workspace @jaspers-ai/sdk",
+    "typecheck": "tsc --noEmit",
+    "test": "node --conditions=jaspers-source --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'src/**/*.test.ts'",
+    "test:packaged": "node --conditions=jaspers-source --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/packaged.test.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vercel/blob": "^2.8.2",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^44.10.0",
+    "electron-builder": "^26.16.1",
+    "electron-vite": "^5.0.0",
+    "playwright-core": "^1.63.0",
+    "prettier": "3.9.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.7"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "echarts": "^6.1.0",
+    "electron-updater": "^6.8.9",
+    "esbuild": "^0.28.2",
+    "htmlparser2": "^12.0.0",
+    "tar": "^8.1.8",
+    "yaml": "^2.9.1",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "$zod"
+    }
+  }
+}
